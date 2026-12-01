@@ -86,12 +86,14 @@ If the `-i` option is given in various commands, responses from the API (especia
 to be processed "manually" using additional commands.
 
 ```shell
-# Process current local state
-did-cli state process
-
 # Continue with ongoing job (interactive)
 did-cli continue -i
+
+# Process current local state
+did-cli state process
 ```
+
+Repeat both commands, in this order, until the state is `finished`.
 
 ## Key Management (KMS)
 
