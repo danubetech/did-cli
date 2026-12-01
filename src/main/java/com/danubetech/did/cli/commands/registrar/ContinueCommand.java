@@ -19,7 +19,7 @@ public class ContinueCommand extends DIDAbstractCommand implements Callable<Inte
 
     @CommandLine.Option(
             names = {"-i", "--interactive"},
-            description = "This enables interactive mode where the request is prepared but not executed. You can then either run \"did-cli state edit-next\" or \"did-cli state continue\"."
+            description = "This enables interactive mode where the request is sent, but the response is not processed. You can then run \"did-cli state process\"."
     )
     Boolean interactive;
 
