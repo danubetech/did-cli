@@ -65,7 +65,7 @@ public class DeactivateResourceCommand extends DIDAbstractCommand implements Cal
 
     @Option(
             names = {"-i", "--interactive"},
-            description = "This enables interactive mode where the request is prepared but not executed. You can then either run \"did-cli state edit-next\" or \"did-cli continue\"."
+            description = "This enables interactive mode where the request is prepared but not sent. You can then either run \"did-cli state edit-next\" or \"did-cli continue\"."
     )
     Boolean interactive;
 
