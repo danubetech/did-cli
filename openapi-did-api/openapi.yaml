@@ -335,9 +335,9 @@ paths:
       responses:
         "200":
           description: The request was successful, but the DID may not be fully created
-            yet, as indicated by the "didState.state" and "jobId" output fields.
-            Additional state information plus metadata are available in the
-            response body.
+            yet, as indicated by the "didState.state" and "operationState"
+            output fields. Additional state information plus metadata are
+            available in the response body.
           content:
             application/json:
               schema:
@@ -388,9 +388,9 @@ paths:
       responses:
         "200":
           description: The request was successful, and the DID may or may not be fully
-            updated yet, as indicated by the "didState.state" and "jobId" output
-            fields. Additional state information plus metadata are available in
-            the response body.
+            updated yet, as indicated by the "didState.state" and
+            "operationState" output fields. Additional state information plus
+            metadata are available in the response body.
           content:
             application/json:
               schema:
@@ -432,9 +432,9 @@ paths:
       responses:
         "200":
           description: The request was successful, and the DID may or may not be fully
-            deactivated yet, as indicated by the "didState.state" and "jobId"
-            output fields. Additional state information plus metadata are
-            available in the response body.
+            deactivated yet, as indicated by the "didState.state" and
+            "operationState" output fields. Additional state information plus
+            metadata are available in the response body.
           content:
             application/json:
               schema:
@@ -479,9 +479,9 @@ paths:
       responses:
         "200":
           description: The request was successful, and the operation may or may not be
-            fully executed yet, as indicated by the "didState.state" and "jobId"
-            output fields. Additional state information plus metadata are
-            available in the response body.
+            fully executed yet, as indicated by the "didState.state" and
+            "operationState" output fields. Additional state information plus
+            metadata are available in the response body.
           content:
             application/json:
               schema:
@@ -525,9 +525,9 @@ paths:
       responses:
         "200":
           description: The request was successful, but the DID URL may not be fully
-            created yet, as indicated by the "didState.state" and "jobId" output
-            fields. Additional state information plus metadata are available in
-            the response body.
+            created yet, as indicated by the "didState.state" and
+            "operationState" output fields. Additional state information plus
+            metadata are available in the response body.
           content:
             application/json:
               schema:
@@ -580,9 +580,9 @@ paths:
       responses:
         "200":
           description: The request was successful, and the DID URL may or may not be fully
-            updated yet, as indicated by the "didState.state" and "jobId" output
-            fields. Additional state information plus metadata are available in
-            the response body.
+            updated yet, as indicated by the "didState.state" and
+            "operationState" output fields. Additional state information plus
+            metadata are available in the response body.
           content:
             application/json:
               schema:
@@ -626,9 +626,9 @@ paths:
       responses:
         "200":
           description: The request was successful, and the DID URL may or may not be fully
-            deactivated yet, as indicated by the "didState.state" and "jobId"
-            output fields. Additional state information plus metadata are
-            available in the response body.
+            deactivated yet, as indicated by the "didState.state" and
+            "operationState" output fields. Additional state information plus
+            metadata are available in the response body.
           content:
             application/json:
               schema:
@@ -2346,6 +2346,20 @@ components:
       type: http
       scheme: bearer
       bearerFormat: apiKey
+    bearerAuth1:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT Bearer token for credential issuance
+    basicAuth:
+      type: http
+      scheme: basic
+      description: Basic authentication for confidential clients
+    TenantConfig:
+      type: apiKey
+      in: header
+      name: X-Config
+      description: Tenant configuration header
   schemas:
     ResolveGetQuery:
       oneOf:
@@ -2468,10 +2482,10 @@ components:
       type: object
       x-parent: true
       properties:
-        jobId:
+        operationState:
           description: This input field is used to keep track of an ongoing DID operation
             process. See <a
-            href="https://identity.foundation/did-registration/#jobid">https://identity.foundation/did-registration/#jobid</a>.
+            href="https://identity.foundation/did-registration/#operationstate">https://identity.foundation/did-registration/#operationstate</a>.
           oneOf:
             - type: null
             - type: string
@@ -2743,7 +2757,7 @@ components:
       required:
         - didState
       properties:
-        jobId:
+        operationState:
           oneOf:
             - type: null
             - type: string
@@ -2764,7 +2778,7 @@ components:
       required:
         - didUrlState
       properties:
-        jobId:
+        operationState:
           oneOf:
             - type: null
             - type: string
@@ -2985,7 +2999,7 @@ components:
           properties:
             wait:
               $ref: "#/components/schemas/String"
-            waittime:
+            waitTime:
               $ref: "#/components/schemas/String"
     SigningRequest:
       description: A signing request, see
@@ -3097,6 +3111,7 @@ components:
           type: array
           items:
             type: string
+      additionalProperties: {}
     VerificationMethodPublicData:
       description: A verification method public data object, see
         https://identity.foundation/did-registration/#verification-method-public-data
@@ -3105,10 +3120,10 @@ components:
         - type: object
           properties:
             publicKeyJwk:
-              type: object
+              type:
+                - object
+                - null
               additionalProperties: {}
-            publicKeyMultibase:
-              type: string
     VerificationMethodPrivateData:
       description: A verification method private data object, see
         https://identity.foundation/did-registration/#verification-method-private-data
@@ -3117,10 +3132,10 @@ components:
         - type: object
           properties:
             privateKeyJwk:
-              type: object
+              type:
+                - object
+                - null
               additionalProperties: {}
-            privateKeyMultibase:
-              type: string
     VerificationMethodTemplate:
       description: A verification method template, see
         https://identity.foundation/did-registration/#verification-method-template
@@ -3141,6 +3156,7 @@ components:
             - object
             - null
           additionalProperties: {}
+      additionalProperties: {}
     String:
       type: string
     Boolean:
