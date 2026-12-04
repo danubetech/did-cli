@@ -86,7 +86,7 @@ If the `-i` option is given in various commands, responses from the API (especia
 to be processed "manually" using additional commands.
 
 ```shell
-# Continue with ongoing job (interactive)
+# Continue with ongoing operation (interactive)
 did-cli continue -i
 
 # Process current local state

@@ -7,7 +7,7 @@ import java.util.concurrent.Callable;
 
 @Command(
         name = "state",
-        description = "Show and handle state of ongoing Universal Registrar jobs.",
+        description = "Show and process state of ongoing Universal Registrar operations.",
         mixinStandardHelpOptions = true,
         subcommands = {
                 StateStateCommand.class,
