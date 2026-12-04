@@ -114,7 +114,7 @@ public class CreateCommand extends DIDAbstractCommand implements Callable<Intege
 
     @Option(
             names = {"-i", "--interactive"},
-            description = "This enables interactive mode where the request is prepared but not executed. You can then either run \"did-cli state edit-next\" or \"did-cli state continue\"."
+            description = "This enables interactive mode where the request is prepared but not executed. You can then either run \"did-cli state edit-next\" or \"did-cli continue\"."
     )
     Boolean interactive;
 
