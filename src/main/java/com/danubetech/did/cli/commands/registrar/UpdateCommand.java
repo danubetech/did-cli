@@ -4,7 +4,7 @@ import com.danubetech.did.api.client.openapi.model.*;
 import com.danubetech.did.cli.DIDAbstractCommand;
 import com.danubetech.did.cli.clistorage.clistate.CLIState;
 import com.danubetech.did.cli.config.Api;
-import com.danubetech.did.cli.util.JobIdUtil;
+import com.danubetech.did.cli.util.OperationStateUtil;
 import com.danubetech.did.cli.util.OptionsUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -24,10 +24,10 @@ public class UpdateCommand extends DIDAbstractCommand implements Callable<Intege
     private static final Logger log = LogManager.getLogger(UpdateCommand.class);
 
     @Option(
-            names = {"-j", "--jobId"},
+            names = {"-t", "--operationState"},
             description = "This input field is used to keep track of an ongoing DID operation process."
     )
-    String jobId;
+    String operationState;
 
     @Option(
             names = {"-d", "--did"},
@@ -165,8 +165,8 @@ public class UpdateCommand extends DIDAbstractCommand implements Callable<Intege
         RequestSecret requestSecret = new RequestSecret();
         if (this.secret != null) this.secret.forEach(requestSecret::putAdditionalProperty);
 
-        RegistrarRequestJobId registrarRequestJobId = null;
-        if (this.jobId != null) registrarRequestJobId = new RegistrarRequestJobId(JobIdUtil.jobIdFromJobIdString(this.jobId));
+        RegistrarRequestOperationState registrarRequestOperationState = null;
+        if (this.operationState != null) registrarRequestOperationState = new RegistrarRequestOperationState(OperationStateUtil.operationStateFromOperationStateString(this.operationState));
 
         List<String> didDocumentOperation = Collections.singletonList(this.didDocumentOperation);
 
@@ -178,7 +178,7 @@ public class UpdateCommand extends DIDAbstractCommand implements Callable<Intege
         }
 
         UpdateRequest request = new UpdateRequest();
-        request.setJobId(registrarRequestJobId);
+        request.setOperationState(registrarRequestOperationState);
         request.setDid(this.did);
         request.setOptions(requestOptions);
         request.setSecret(requestSecret);

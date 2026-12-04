@@ -240,7 +240,7 @@ public class Api {
 
     private static String constructInterpretedString(RegistrarRequest registrarRequest) {
         String name = registrarRequest.getClass().getSimpleName();
-        String jobId = "" + (registrarRequest.getJobId() == null ? "" : string(registrarRequest.getJobId()));
+        String operationState = "" + (registrarRequest.getOperationState() == null ? "" : string(registrarRequest.getOperationState()));
         String didDocumentVerificationMethods = "" + (! (registrarRequest instanceof CreateRequest createRequest) ? 0 : createRequest.getDidDocument() == null ? 0 : createRequest.getDidDocument().getVerificationMethod() == null ? 0 : createRequest.getDidDocument().getVerificationMethod().size()) + " DID document verification methods";
         String secretVerificationMethods = "" + (registrarRequest.getSecret() == null ? 0 : registrarRequest.getSecret().getVerificationMethod() == null ? 0 : registrarRequest.getSecret().getVerificationMethod().size()) + " secret verification methods";
         String signingResponses = "" + (registrarRequest.getSecret() == null ? 0 : registrarRequest.getSecret().getSigningResponse() == null ? 0 : registrarRequest.getSecret().getSigningResponse().size()) + " signing responses";
@@ -253,7 +253,7 @@ public class Api {
         if (! decryptionResponses.startsWith("0")) decryptionResponses = ansi().fgBrightYellow().a(decryptionResponses).reset().toString();
 
         return name +
-                ": jobId=" + jobId +
+                ": operationState=" + operationState +
                 " / " + didDocumentVerificationMethods +
                 " / " + secretVerificationMethods +
                 " / " + signingResponses +
@@ -262,7 +262,7 @@ public class Api {
 
     private static String constructInterpretedString(RegistrarState registrarState) {
         String name = registrarState.getClass().getSimpleName();
-        String jobId = "" + (registrarState.getJobId() == null ? "" : string(registrarState.getJobId()));
+        String operationState = "" + (registrarState.getOperationState() == null ? "" : string(registrarState.getOperationState()));
         String state = registrarState.getDidState() == null ? "null" : registrarState.getDidState().getState();
         String action = ! (registrarState.getDidState() instanceof DidStateAction didStateAction) ? null : didStateAction.getAction() == null ? null : didStateAction.getAction();
         String wait = ! (registrarState.getDidState() instanceof DidStateWait didStateWait) ? null : didStateWait.getWait() == null ? null : didStateWait.getWait();
@@ -287,7 +287,7 @@ public class Api {
         if (! decryptionRequests.startsWith("0")) decryptionRequests = ansi().fgBrightYellow().a(decryptionRequests).reset().toString();
 
         return name +
-                ": jobId=" + jobId +
+                ": operationState=" + operationState +
                 " / state=" + state +
                 (action == null ? "" : " / action=" + action) +
                 (wait == null ? "" : " / wait=" + wait) +
@@ -299,7 +299,7 @@ public class Api {
 
     private static String constructInterpretedString(RegistrarResourceState registrarResourceState) {
         String name = registrarResourceState.getClass().getSimpleName();
-        String jobId = "" + (registrarResourceState.getJobId() == null ? "" : string(registrarResourceState.getJobId()));
+        String operationState = "" + (registrarResourceState.getOperationState() == null ? "" : string(registrarResourceState.getOperationState()));
         String state = registrarResourceState.getDidUrlState() == null ? "null" : registrarResourceState.getDidUrlState().getState();
         String action = ! (registrarResourceState.getDidUrlState() instanceof DidUrlStateAction didUrlStateAction) ? null : didUrlStateAction.getAction() == null ? null : didUrlStateAction.getAction();
         String wait = ! (registrarResourceState.getDidUrlState() instanceof DidUrlStateWait didUrlStateWait) ? null : didUrlStateWait.getWait() == null ? null : didUrlStateWait.getWait();
@@ -323,7 +323,7 @@ public class Api {
         if (! decryptionRequests.startsWith("0")) decryptionRequests = ansi().fgBrightYellow().a(decryptionRequests).reset().toString();
 
         return name +
-                ": jobId=" + jobId +
+                ": operationState=" + operationState +
                 (action == null ? "" : " / action=" + action) +
                 (wait == null ? "" : " / wait=" + wait) +
                 (didUrl == null ? "" : " / didUrl=" + didUrl ) +

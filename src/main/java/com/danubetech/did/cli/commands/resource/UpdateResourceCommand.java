@@ -1,6 +1,6 @@
 package com.danubetech.did.cli.commands.resource;
 
-import com.danubetech.did.api.client.openapi.model.RegistrarRequestJobId;
+import com.danubetech.did.api.client.openapi.model.RegistrarRequestOperationState;
 import com.danubetech.did.api.client.openapi.model.RequestOptions;
 import com.danubetech.did.api.client.openapi.model.RequestSecret;
 import com.danubetech.did.api.client.openapi.model.UpdateResourceRequest;
@@ -29,10 +29,10 @@ public class UpdateResourceCommand extends DIDAbstractCommand implements Callabl
     private static final Logger log = LogManager.getLogger(UpdateResourceCommand.class);
 
     @Option(
-            names = {"-j", "--jobId"},
+            names = {"-t", "--operationState"},
             description = "This input field is used to keep track of an ongoing DID operation process."
     )
-    String jobId;
+    String operationState;
 
     @Option(
             names = {"-d", "--did"},
@@ -97,14 +97,14 @@ public class UpdateResourceCommand extends DIDAbstractCommand implements Callabl
         RequestSecret requestSecret = new RequestSecret();
         if (this.secret != null) this.secret.forEach(requestSecret::putAdditionalProperty);
 
-        RegistrarRequestJobId registrarRequestJobId = this.jobId == null ? null : new RegistrarRequestJobId(this.jobId);
+        RegistrarRequestOperationState registrarRequestOperationState = this.operationState == null ? null : new RegistrarRequestOperationState(this.operationState);
 
         List<String> contentOperation = this.contentOperation.isBlank() ? Collections.emptyList() : Collections.singletonList(this.contentOperation);
 
         List<String> content = this.content.isBlank() ? Collections.emptyList() : Collections.singletonList(this.content);
 
         UpdateResourceRequest request = new UpdateResourceRequest();
-        request.setJobId(registrarRequestJobId);
+        request.setOperationState(registrarRequestOperationState);
         request.setDid(this.did);
         request.setRelativeDidUrl(this.relativeDidUrl);
         request.setOptions(requestOptions);
