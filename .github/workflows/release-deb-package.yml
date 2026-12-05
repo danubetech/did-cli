@@ -155,12 +155,18 @@ jobs:
           
           cat release_notes.md
 
-      - name: Create Release
+      - name: Edit Release
         run: |
-          # Create the release with GitHub CLI using existing tag
-          gh release create ${{ env.RELEASE_VERSION }} \
-            --title "Release ${{ env.RELEASE_VERSION }}" \
+          # Edit the release with GitHub CLI using existing tag
+          gh release edit ${{ env.RELEASE_VERSION }} \
             --notes-file release_notes.md \
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload to Release
+        run: |
+          # Upload asset to the release with GitHub CLI using existing tag
+          gh release upload ${{ env.RELEASE_VERSION }} \
             ./build/output/did-cli_${{ env.RELEASE_VERSION }}_amd64.deb
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
