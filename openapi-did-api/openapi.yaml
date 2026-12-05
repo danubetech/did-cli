@@ -3111,7 +3111,6 @@ components:
           type: array
           items:
             type: string
-      additionalProperties: {}
     VerificationMethodPublicData:
       description: A verification method public data object, see
         https://identity.foundation/did-registration/#verification-method-public-data
@@ -3124,6 +3123,8 @@ components:
                 - object
                 - null
               additionalProperties: {}
+            publicKeyMultibase:
+              type: string
     VerificationMethodPrivateData:
       description: A verification method private data object, see
         https://identity.foundation/did-registration/#verification-method-private-data
@@ -3136,6 +3137,8 @@ components:
                 - object
                 - null
               additionalProperties: {}
+            privateKeyMultibase:
+              type: string
     VerificationMethodTemplate:
       description: A verification method template, see
         https://identity.foundation/did-registration/#verification-method-template
