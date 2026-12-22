@@ -12,6 +12,12 @@ cd did-cli
 docker compose pull
 ```
 
+The image is only built for `amd64`. On a Mac with an Apple chip, run this command before `docker compose pull`, and again in every new Terminal window:
+
+```shell
+export DOCKER_DEFAULT_PLATFORM=linux/amd64
+```
+
 Verify if installation was successful:
 
 ```shell
