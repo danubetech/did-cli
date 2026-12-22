@@ -24,6 +24,58 @@ jobs:
       VAULTCA: ${{ secrets.VAULTCA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
+  docker-latest-arm64:
+    needs: [ docker-latest ]
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+    env:
+      IMAGE: docker.io/godiddy/did-cli
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Import Secrets
+        uses: hashicorp/vault-action@v3
+        with:
+          url: ${{ secrets.VAULT_ADDR }}
+          token: ${{ secrets.CI_SECRET_READER_PERIODIC_TOKEN }}
+          caCertificate: ${{ secrets.VAULTCA }}
+          secrets: |
+            ci/data/gh-workflows/docker.io username | DOCKER_USERNAME ;
+            ci/data/gh-workflows/docker.io password | DOCKER_PASSWORD ;
+            ci/data/gh-workflows/maven-danubetech-nexus username | DANUBETECH_MAVEN_INTERNAL_USERNAME ;
+            ci/data/gh-workflows/maven-danubetech-nexus password | DANUBETECH_MAVEN_INTERNAL_PASSWORD
+
+      - name: Build arm64 image
+        run: |
+          docker build . -f docker/Dockerfile -t "$IMAGE:latest-arm64" \
+          --secret id=DANUBETECH_MAVEN_INTERNAL_USERNAME \
+          --secret id=DANUBETECH_MAVEN_INTERNAL_PASSWORD
+
+      - name: Check that the image starts
+        run: docker run --rm "$IMAGE:latest-arm64" --version
+
+      - name: Login user to repo
+        run: echo "${{ env.DOCKER_PASSWORD }}" | docker login docker.io -u "${{ env.DOCKER_USERNAME }}" --password-stdin
+
+      - name: Push arm64 image
+        run: docker push "$IMAGE:latest-arm64"
+
+      # docker-latest has pushed "latest" for amd64 only. This makes "latest" point to both images.
+      - name: Add the arm64 image to latest
+        run: docker buildx imagetools create -t "$IMAGE:latest" "$IMAGE:latest-arm64" "$IMAGE:latest"
+
+      - name: Slack notification
+        if: failure()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          fields: repo,commit,action,eventName,ref,workflow
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
   latest-deb-package:
     needs: [ docker-latest ]
     uses: danubetech/did-cli/.github/workflows/latest-deb-package.yml@main
