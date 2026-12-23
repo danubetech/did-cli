@@ -102,6 +102,10 @@ By default, internal secret mode is used, e.g. the Godiddy Wallet Service.
 If the `-c` option is given in various commands, client-managed secret mode is used.
 The `-c` option is equivalent to `-o clientSecretMode=true`.
 
+In client-managed secret mode, the DID-CLI keeps the keys in its own KMS. The default KMS is `local`: the keys are saved in a `did-cli-storage` folder in the current directory, together with the API key and the other settings. With Docker, this folder is the `did-cli-storage` volume.
+
+The `kms` commands work only on this KMS. For example, `did-cli kms controllers` lists the DIDs created with `-c`, but not the DIDs created without it.
+
 ```shell
 # Configure KMS (local wallet)
 did-cli config kms local
@@ -118,7 +122,7 @@ did-cli config vaulttoken hvs.<..token..>
 # Show DIDs in the KMS
 did-cli kms controllers
 
-# Show keys in the KMS
+# Show keys in the KMS (this prints the private keys)
 did-cli kms keys
 
 # Delete DIDs and keys in the KMS (be careful!)
